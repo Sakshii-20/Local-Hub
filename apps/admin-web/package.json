@@ -1,0 +1,8 @@
+{
+  "name": "@aaspaas/admin-web",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "admin-web"
+  }
+}
