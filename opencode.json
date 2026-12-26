@@ -1,3 +1,0 @@
-{
-  "plugins": ["github:nrwl/nx-ai-agents-config#main::path:plugins/nx"]
-}
