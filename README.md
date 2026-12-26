@@ -1,110 +1,149 @@
-# New Nx Repository
+# Aaspaas
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+A local marketplace that helps people discover nearby shops, products, offers and service
+providers. The first launch area is Sangamner; service areas are meant to be configurable.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+This repository currently holds the project foundation only. No business features exist yet.
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/docs/technologies/typescript/introduction?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
-## Finish your Nx platform setup
+## Architecture
 
-🚀 [Finish setting up your workspace](https://cloud.nx.app/connect/UEsWvXmz9r) to get faster builds with remote caching and distributed task execution. [Learn more about Nx Cloud](https://nx.dev/ci/intro/why-nx-cloud).
+| Project     | Path             | Purpose                                                 |
+| ----------- | ---------------- | ------------------------------------------------------- |
+| `mobile`    | `apps/mobile`    | Flutter app for both customers and shop owners          |
+| `admin-web` | `apps/admin-web` | React web app for administrators                        |
+| `backend`   | `apps/backend`   | NestJS REST API shared by both clients, under `/api/v1` |
 
-## Generate a library
+One shared database will be chosen and configured in a later story. See
+[docs/architecture/overview.md](docs/architecture/overview.md) and
+[docs/decisions](docs/decisions).
+
+## Technology stack
+
+| Area      | Technology                                              |
+| --------- | ------------------------------------------------------- |
+| Monorepo  | Nx 24.2.1, pnpm 11.18.0                                 |
+| Runtime   | Node.js 24.13.1                                         |
+| Mobile    | Flutter 3.50.4, Dart 3.14.4                             |
+| Admin web | React 19, Vite 8, TypeScript 6.0                        |
+| Backend   | NestJS 12, TypeScript 6.0                               |
+| Quality   | ESLint 10, Prettier 3, `dart format`, `flutter analyze` |
+| Tests     | Vitest (admin), Jest (backend), `flutter test`          |
+| CI        | GitHub Actions                                          |
+
+## Prerequisites
+
+1. [Git](https://git-scm.com/)
+2. [Node.js](https://nodejs.org/) 24.13.1 (see `.nvmrc`)
+3. pnpm 11.18.0: `npm install -g pnpm@11.18.0`
+4. [Flutter SDK](https://docs.flutter.dev/get-started/install) 3.50.4, with its `bin` folder on `PATH`
+5. [Android Studio](https://developer.android.com/studio), opened once so its setup wizard installs
+   the Android SDK. In **SDK Manager > SDK Tools** also install **Android SDK Command-line Tools**,
+   then run `flutter doctor --android-licenses`
+6. For iOS builds only: macOS with Xcode
+
+Check the mobile setup with `flutter doctor`.
+
+## Folder structure
+
+```text
+apps/
+  mobile/              Flutter app
+  admin-web/           React admin
+  backend/             NestJS API
+packages/
+  shared-types/        TypeScript API types (backend and admin)
+  shared-validation/   Shared validation rules (placeholder)
+  eslint-config/       Shared ESLint configuration
+docs/
+  architecture/
+  decisions/
+tools/                 Repository scripts
+.github/workflows/     CI
+```
+
+## Install
 
 ```sh
-npx nx g @nx/js:lib packages/pkg1 --publishable --importPath=@my-org/pkg1
+pnpm install
+cd apps/mobile
+flutter pub get
 ```
 
-## Run tasks
+All commands below run from the repository root.
 
-To build the library use:
+## Run
+
+### Mobile
+
+Turn on **Developer options > USB debugging** on an Android phone, connect it by USB, accept the
+prompt on the phone, then:
 
 ```sh
-npx nx run pkg1:build
+flutter devices
+pnpm dev:mobile
 ```
 
-To run any task with Nx use:
+For hot reload, run `flutter run` inside `apps/mobile` in an interactive terminal.
+
+### Admin web
 
 ```sh
-npx nx run <project-name>:<target>
+pnpm dev:admin      # http://localhost:4200
 ```
 
-These targets are either [inferred automatically](https://nx.dev/docs/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
-
-[More about running tasks in the docs &raquo;](https://nx.dev/docs/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Versioning and releasing
-
-To version and release the library use
-
-```
-npx nx release
-```
-
-Pass `--dry-run` to see what would happen without actually releasing the library.
-
-[Learn more about Nx release &raquo;](https://nx.dev/docs/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Keep TypeScript project references up to date
-
-Nx automatically updates TypeScript [project references](https://www.typescriptlang.org/docs/handbook/project-references.html) in `tsconfig.json` files to ensure they remain accurate based on your project dependencies (`import` or `require` statements). This sync is automatically done when running tasks such as `build` or `typecheck`, which require updated references to function correctly.
-
-To manually trigger the process to sync the project graph dependencies information to the TypeScript project references, run the following command:
+### Backend
 
 ```sh
-npx nx sync
+pnpm dev:backend    # http://localhost:3000/api/v1/health
 ```
 
-You can enforce that the TypeScript project references are always in the correct state when running in CI by adding a step to your CI job configuration that runs the following command:
+## Build
 
 ```sh
-npx nx sync:check
+pnpm build                  # all projects
+pnpm nx build admin-web     # apps/admin-web/dist
+pnpm nx build backend       # apps/backend/dist
+pnpm nx build mobile        # release APK, signed with the debug key
 ```
 
-[Learn more about nx sync](https://nx.dev/reference/nx-commands#sync)
-
-## Nx Cloud
-
-Nx Cloud ensures a [fast and scalable CI](https://nx.dev/nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/docs/features/ci-features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/docs/features/ci-features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/docs/features/ci-features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/docs/features/ci-features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Set up CI (non-Github Actions CI)
-
-**Note:** This is only required if your CI provider is not GitHub Actions.
-
-Use the following command to configure a CI workflow for your workspace:
+## Lint and formatting
 
 ```sh
-npx nx g ci-workflow
+pnpm lint           # ESLint for Node projects, flutter analyze for mobile
+pnpm format         # Prettier and dart format
+pnpm format:check
+pnpm typecheck
 ```
 
-[Learn more about Nx on CI](https://nx.dev/docs/features/ci-features?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## Test
 
-## Install Nx Console
+```sh
+pnpm test
+pnpm nx test backend
+```
 
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
+## Nx commands
 
-[Install Nx Console &raquo;](https://nx.dev/docs/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+```sh
+pnpm nx show projects
+pnpm nx show project mobile
+pnpm nx run-many -t lint test build
+pnpm nx affected -t test
+pnpm nx graph
+pnpm nx sync               # after adding a dependency between TypeScript projects
+```
 
-## 🔗 Learn More
+## Environment configuration
 
-- [Nx Documentation](https://nx.dev/docs)
-- [Crafting Your Workspace Tutorial](https://nx.dev/docs/getting-started/tutorials/crafting-your-workspace)
-- [Module Boundaries](https://nx.dev/docs/features/enforce-module-boundaries)
-- [Releasing Packages](https://nx.dev/docs/features/manage-releases)
-- [Nx Plugins](https://nx.dev/docs/concepts/nx-plugins)
-- [Nx Cloud](https://nx.dev/nx-cloud)
+Copy `apps/backend/.env.example` to `apps/backend/.env` and adjust values. Nx loads it when running
+backend tasks. `PORT` (default `3000`) is the only setting so far.
 
-## 💬 Community
+`.env` files are ignored by Git. Never commit secrets. Variables exposed to the admin web must start
+with `VITE_` and are visible to anyone who opens the site, so they must never hold secrets.
 
-Join the Nx community:
+## Contributing
 
-- [Discord](https://go.nx.dev/community)
-- [X (Twitter)](https://twitter.com/nxdevtools)
-- [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [YouTube](https://www.youtube.com/@nxdevtools)
-- [Blog](https://nx.dev/blog)
+- Branch from `main`, for example `chore/story-001-monorepo-setup`, and open a pull request.
+- Inspect and reuse existing code before adding new code.
+- Do not upgrade dependencies or framework versions as part of unrelated work.
+- Update `docs/decisions` when an architectural decision changes.
