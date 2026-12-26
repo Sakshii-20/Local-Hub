@@ -6,32 +6,52 @@
   "targets": {
     "pub-get": {
       "command": "flutter pub get",
-      "options": { "cwd": "apps/mobile" }
+      "options": {
+        "cwd": "apps/mobile"
+      }
     },
     "dev": {
       "continuous": true,
-      "command": "flutter run",
-      "options": { "cwd": "apps/mobile", "tty": true }
+      "command": "flutter run --dart-define-from-file=config/development.json",
+      "options": {
+        "cwd": "apps/mobile",
+        "tty": true
+      }
     },
     "build": {
       "command": "flutter build apk --release",
-      "options": { "cwd": "apps/mobile" }
+      "options": {
+        "cwd": "apps/mobile"
+      },
+      "configurations": {
+        "debug": {
+          "command": "flutter build apk --debug --dart-define-from-file=config/development.json"
+        }
+      }
     },
     "lint": {
       "command": "flutter analyze",
-      "options": { "cwd": "apps/mobile" }
+      "options": {
+        "cwd": "apps/mobile"
+      }
     },
     "test": {
       "command": "flutter test",
-      "options": { "cwd": "apps/mobile" }
+      "options": {
+        "cwd": "apps/mobile"
+      }
     },
     "format": {
-      "command": "dart format .",
-      "options": { "cwd": "apps/mobile" }
+      "command": "dart format lib test",
+      "options": {
+        "cwd": "apps/mobile"
+      }
     },
     "format-check": {
-      "command": "dart format --output=none --set-exit-if-changed .",
-      "options": { "cwd": "apps/mobile" }
+      "command": "dart format --output=none --set-exit-if-changed lib test",
+      "options": {
+        "cwd": "apps/mobile"
+      }
     }
   }
 }
