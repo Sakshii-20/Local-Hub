@@ -1,6 +1,9 @@
-# Add files here to ignore them from prettier formatting
-/dist
-/coverage
-/.nx/cache
-/.nx/workspace-data
-.nx/self-healing
+# Files Prettier should not format
+dist
+out-tsc
+coverage
+test-output
+pnpm-lock.yaml
+.nx
+# Flutter is formatted with `dart format`
+apps/mobile
