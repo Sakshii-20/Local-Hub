@@ -4,7 +4,7 @@
 flowchart LR
   mobile["Flutter app<br/>(customers and shop owners)"] -->|REST /api/v1| api["NestJS backend<br/>(modular monolith)"]
   admin["React admin web"] -->|REST /api/v1| api
-  api -.->|later story| db[(Shared database)]
+  api -.->|later story| db[(PostgreSQL)]
   api -.->|later story| ext["Image storage, push notifications"]
 ```
 

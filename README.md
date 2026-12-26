@@ -13,7 +13,7 @@ This repository currently holds the project foundation only. No business feature
 | `admin-web` | `apps/admin-web` | React web app for administrators                        |
 | `backend`   | `apps/backend`   | NestJS REST API shared by both clients, under `/api/v1` |
 
-One shared database will be chosen and configured in a later story. See
+One shared PostgreSQL database will be configured in a later story. See
 [docs/architecture/overview.md](docs/architecture/overview.md) and
 [docs/decisions](docs/decisions).
 
@@ -83,7 +83,8 @@ flutter devices
 pnpm dev:mobile
 ```
 
-For hot reload, run `flutter run` inside `apps/mobile` in an interactive terminal.
+For hot reload, run `flutter run --dart-define-from-file=config/development.json` inside `apps/mobile`
+in an interactive terminal. Structure and settings: [apps/mobile/README.md](apps/mobile/README.md).
 
 ### Admin web
 
@@ -104,6 +105,7 @@ pnpm build                  # all projects
 pnpm nx build admin-web     # apps/admin-web/dist
 pnpm nx build backend       # apps/backend/dist
 pnpm nx build mobile        # release APK, signed with the debug key
+pnpm nx build mobile -c debug
 ```
 
 ## Lint and formatting
