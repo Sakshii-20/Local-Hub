@@ -1,0 +1,37 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "mobile",
+  "projectType": "application",
+  "sourceRoot": "apps/mobile/lib",
+  "targets": {
+    "pub-get": {
+      "command": "flutter pub get",
+      "options": { "cwd": "apps/mobile" }
+    },
+    "dev": {
+      "continuous": true,
+      "command": "flutter run",
+      "options": { "cwd": "apps/mobile", "tty": true }
+    },
+    "build": {
+      "command": "flutter build apk --release",
+      "options": { "cwd": "apps/mobile" }
+    },
+    "lint": {
+      "command": "flutter analyze",
+      "options": { "cwd": "apps/mobile" }
+    },
+    "test": {
+      "command": "flutter test",
+      "options": { "cwd": "apps/mobile" }
+    },
+    "format": {
+      "command": "dart format .",
+      "options": { "cwd": "apps/mobile" }
+    },
+    "format-check": {
+      "command": "dart format --output=none --set-exit-if-changed .",
+      "options": { "cwd": "apps/mobile" }
+    }
+  }
+}
